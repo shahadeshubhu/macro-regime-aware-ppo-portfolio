@@ -1,0 +1,26 @@
+[
+  {
+    "train_start": 0,
+    "train_end": 23,
+    "test_start": 23,
+    "test_end": 27
+  },
+  {
+    "train_start": 0,
+    "train_end": 27,
+    "test_start": 27,
+    "test_end": 31
+  },
+  {
+    "train_start": 0,
+    "train_end": 31,
+    "test_start": 31,
+    "test_end": 35
+  },
+  {
+    "train_start": 0,
+    "train_end": 35,
+    "test_start": 35,
+    "test_end": 40
+  }
+]

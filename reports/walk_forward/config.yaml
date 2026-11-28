@@ -1,0 +1,72 @@
+name: walk_forward
+output_dir: reports
+model_dir: models
+data:
+  tickers:
+  - AAPL
+  - AMZN
+  - QQQ
+  - CAT
+  - GS
+  - AXP
+  - GLD
+  - XOM
+  - NEE
+  - JNJ
+  - TGT
+  - LMT
+  benchmark: SPY
+  price_start: '2013-03-31'
+  start: '2015-04-01'
+  end: '2025-04-01'
+  gdp_series: GDP
+  cpi_series: MEDCPIM158SFRBCLE
+  cache_dir: data/raw
+  source: online
+regimes:
+  inflation_measure: diff
+  lag_quarters: 1
+  vol_ceilings:
+    Reflation: 0.22
+    Disinflation: 0.18
+    Stagflation: 0.1
+    Deflation: 0.12
+features:
+  scale_invariant: true
+env:
+  initial_nav: 12000
+  transaction_cost_bps: 20
+  apply_transaction_costs: true
+  vol_penalty: 0.5
+  vol_lookback_quarters: 5
+  annualise_vol: true
+  action_scale: 1.0
+  log_nav_observation: true
+  trade_final_quarter: true
+ppo:
+  policy: MlpPolicy
+  learning_rate: 0.0003
+  n_steps: 128
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+training:
+  total_timesteps: 20000
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  deterministic_eval: true
+evaluation:
+  scheme: walk_forward
+  test_starts:
+  - '2021-01-01'
+  - '2022-01-01'
+  - '2023-01-01'
+  - '2024-01-01'
+  risk_free_rate: 0.0

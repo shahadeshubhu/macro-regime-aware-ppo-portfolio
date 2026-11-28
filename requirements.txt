@@ -1,0 +1,10 @@
+# Runtime dependencies.
+# For an editable install with dev tools use:  pip install -e ".[dev]"
+numpy>=1.26
+pandas>=2.1
+gymnasium>=0.29
+stable-baselines3>=2.3
+torch>=2.1
+yfinance>=0.2.40
+matplotlib>=3.8
+pyyaml>=6.0

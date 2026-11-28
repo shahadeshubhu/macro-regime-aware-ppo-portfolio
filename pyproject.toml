@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regime-ppo"
+version = "1.0.0"
+description = "Regime-aware portfolio allocation with Proximal Policy Optimisation (MSc Data Science dissertation)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shubhankar Shahade" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.3",
+    "torch>=2.1",
+    "yfinance>=0.2.40",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "jupyter", "nbconvert"]
+
+[project.scripts]
+regime-ppo = "regime_ppo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: trains a (tiny) PPO agent"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["B905"]  # zip(strict=...) is noise for same-length sequences

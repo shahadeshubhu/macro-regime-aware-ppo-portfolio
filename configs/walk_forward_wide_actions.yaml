@@ -1,0 +1,11 @@
+# Sensitivity run: let the policy move further from equal weight.
+# With action_scale = 3 single-asset weights can range from ~0.5% to ~65%
+# (vs ~3% to ~20% at the default action_scale = 1). See env.weight_bounds().
+name: walk_forward_wide_actions
+
+env:
+  action_scale: 3.0
+
+evaluation:
+  scheme: walk_forward
+  test_starts: ["2021-01-01", "2022-01-01", "2023-01-01", "2024-01-01"]

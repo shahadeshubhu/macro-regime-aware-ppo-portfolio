@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded market / macro data (re-created by `regime-ppo data`)
+data/raw/*
+!data/raw/.gitkeep
+
+# Trained models are large and reproducible from the configs
+models/

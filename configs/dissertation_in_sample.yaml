@@ -1,0 +1,31 @@
+# Reproduces the settings of the original MSc dissertation notebook, for reference.
+#
+# Differences from configs/walk_forward.yaml (each is a deliberate fix there):
+#   - trained and evaluated on the same 40 quarters (in-sample)
+#   - transaction costs computed but not charged
+#   - quarterly portfolio vol compared directly with annual vol ceilings
+#   - raw price / moving-average levels and raw NAV in the observation
+#   - CPI direction from pct_change of a series that is already a % change
+#   - final quarter not traded; stochastic (sampled) actions at evaluation
+# PPO training was unseeded in the original, so exact figures will not match.
+name: dissertation_in_sample
+
+regimes:
+  inflation_measure: pct_change
+
+features:
+  scale_invariant: false
+
+env:
+  apply_transaction_costs: false
+  annualise_vol: false
+  log_nav_observation: false
+  trade_final_quarter: false
+
+training:
+  total_timesteps: 20000
+  seeds: [0, 1, 2, 3, 4]
+  deterministic_eval: false
+
+evaluation:
+  scheme: in_sample

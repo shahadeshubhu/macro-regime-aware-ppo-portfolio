@@ -18,10 +18,28 @@ Refactored after submission into a tested, configurable Python package.*
   quarter traded; a unit test perturbs future prices and asserts that earlier features don't change.
 - **Honest evaluation:** expanding-window walk-forward retraining, 5 random seeds (mean ± std),
   20 bp transaction costs on every strategy, and benchmarks that are hard to beat (equal weight,
-  inverse volatility, SPY).
+  inverse volatility, SPY). Results are generated end-to-end by a GitHub Actions workflow.
 - **Engineering:** typed configs, 26 pytest tests, CLI, GitHub Actions CI, reproducible seeds.
 
 ## Results
+
+### Key findings
+
+- **In sample, the agent matches equal weight; out of sample, it trails every benchmark.** Trained
+  and tested on the same quarters, PPO earns 17.2% CAGR (Sharpe 1.13), the same as equal weight.
+  On unseen quarters (2021 – Q1 2025) it earns 10.6% CAGR (Sharpe 0.75 ± 0.06 across seeds), behind
+  equal weight (13.5%, 0.95), inverse volatility (12.5%, 0.93) and SPY (11.5%, 0.81).
+- **What it learned was a defensive tilt.** Out of sample the agent consistently overweighted gold,
+  utilities and health care (GLD, NEE, JNJ) and underweighted energy (XOM), the wrong side of the
+  2022 energy rally and the 2023–24 equity recovery.
+- **Trading costs matter.** Its average quarterly turnover was 36%, against 8% for equal weight.
+- **The pipeline reproduces the dissertation data.** The equal-weight benchmark matches the
+  original notebook exactly (369.1% total return over 39 quarters).
+
+The gap between in-sample and out-of-sample performance is the main result: with 40 quarterly
+observations, the agent fits the training period but its allocation signal does not generalise.
+Results are consistent across seeds (low standard deviation), so the shortfall is not random noise
+from training.
 
 ### Walk-forward (out-of-sample)
 
